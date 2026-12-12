@@ -1,4 +1,4 @@
-import ProfileHeader from "@/components/header";
+import ProfileHeader from "@/components/home/header";
 
 
 export default function Home() {
