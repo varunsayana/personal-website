@@ -1,14 +1,12 @@
 "use client";
 
 const herotitle = {
-    color: "white",
     alignContent: "center",
     fontSize: "6rem",
     fontWeight: "bold"
 }
 
 const herosubtitle = {
-    color: "white",
     alignContent: "center",
 
 }
