@@ -37,7 +37,7 @@ export default function ProfileHeader() {
                             strokeWidth={1.75}
                             className="size-[0.9375em] shrink-0"
                         />
-                        Atlanta, Georgia
+                        Atlanta, Georgia 🍑
                     </span>
 
                     <span className="flex items-center gap-[0.375em] whitespace-nowrap">
@@ -56,7 +56,7 @@ export default function ProfileHeader() {
 
                 {/* Professional description */}
                 <p className="mt-3 mx-1 text-[clamp(0.875rem,2vw,1rem)] font-normal leading-normal tracking-[-0.02em] text-muted-foreground">
-                    ECE @ UGA<span className="mx-1 opacity-50">·</span>Satellites<span className="mx-1 opacity-50">·</span>AI/ML
+                    ECE @ UGA 🐶<span className="mx-1 opacity-50">·</span>Satellites 🛰️<span className="mx-1 opacity-50">·</span>AI/ML 🤖
                 </p>
 
                 {/* Social links */}
