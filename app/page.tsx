@@ -1,4 +1,4 @@
-import HeroText from "@/components/home/herotext";
+import ProfileHeader from "@/components/header";
 
 
 export default function Home() {
@@ -7,7 +7,7 @@ export default function Home() {
 
       <div style={{ position: 'fixed', alignItems: 'center', height: '100vh' }}>
 
-        <HeroText />
+        <ProfileHeader />
 
       </div>
 
