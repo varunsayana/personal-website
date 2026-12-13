@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal portfolio
 
-## Getting Started
+The Next.js app serves the portfolio and the Payload editor at `/admin`. PostgreSQL stores the content. Uploaded photos and documents use a separate media volume.
 
-First, run the development server:
+## Run with Docker Compose
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Create a local environment file and restrict its permissions:
+
+```sh
+umask 077
+cp .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Generate two values with `openssl rand -hex 32`. Put one in `POSTGRES_PASSWORD` and the other in `PAYLOAD_SECRET`, then start the app:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+docker compose up -d --build --wait
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Visit [the site](http://localhost:3000) and [the CMS](http://localhost:3000/admin). On the first deployment, create the owner account through the private connection before assigning a public domain. For access over Tailscale, set `WEB_BIND_ADDRESS` to the VM's Tailscale IPv4 address and open that address on `WEB_PORT`.
 
-## Learn More
+## Deploy with Coolify
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a Git-based application using the portfolio repository and your release branch. Select the **Docker Compose** build pack, base directory `/`, and Compose location `/compose.yaml`.
+2. Set the two secrets above in the resource's runtime environment. For the first deployment, configure the Tailscale bind address for private access. Choose a free `WEB_PORT` for each Compose deployment on this host.
+3. Select **Deploy**. The web container applies the committed Payload migrations after PostgreSQL is healthy and starts Next.js when they succeed. Open the site and finish the owner account setup at `/admin`.
+4. For public access, assign the site domain to the `web` service's internal port `3000` and route the domain to the Coolify proxy. GitHub App or webhook integration can trigger deployments on pushes to the selected branch. See the [Coolify Compose deployment guide](https://coolify.io/docs/applications/builds/docker-compose).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Use the same Coolify resource for redeployments to retain its named volumes. Back up both PostgreSQL and uploaded media before schema changes. Locally, use `docker compose logs web` to inspect migrations or startup failures.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Redeploy to app-host
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+From this checkout, run `./scripts/deploy-app-host.sh` while connected to Tailscale. It copies the current source, including uncommitted files, and rebuilds the VM's Compose deployment using its existing environment and volumes. The app is available on port 3000 and the CMS at `/admin`.
