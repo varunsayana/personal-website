@@ -1,0 +1,9 @@
+.git
+.next
+node_modules
+.env*
+*.pem
+*.tsbuildinfo
+coverage
+media
+.DS_Store

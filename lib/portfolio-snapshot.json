@@ -1,0 +1,373 @@
+{
+  "profile": {
+    "greeting": "Hey, I'm Varun 👋",
+    "description": "ECE @ UGA 🐶 · Satellites 🛰️ · AI/ML 🤖",
+    "location": "Atlanta, Georgia 🍑",
+    "timezone": "America/New_York",
+    "photo": null,
+    "resume": {
+      "id": 8,
+      "alt": "Resume",
+      "updatedAt": "2026-12-13T22:12:21.709Z",
+      "createdAt": "2026-12-13T22:12:21.709Z",
+      "url": "/portfolio-media/8-VSayana_Resume_Dec_2026.pdf",
+      "thumbnailURL": null,
+      "filename": "VSayana_Resume_Dec_2026.pdf",
+      "mimeType": "application/pdf",
+      "filesize": 149212,
+      "width": null,
+      "height": null,
+      "focalX": null,
+      "focalY": null
+    },
+    "linkedInUrl": "https://linkedin.com/in/varunsayana",
+    "githubUrl": "https://github.com/varunsayana",
+    "email": "contact@varunsayana.com",
+    "bookingUrl": "https://cal.com/varunsayana"
+  },
+  "experience": [
+    {
+      "id": 5,
+      "kind": "education",
+      "organization": "University of Georgia",
+      "organizationLogo": {
+        "id": 3,
+        "alt": "University of Georgia",
+        "updatedAt": "2026-12-13T03:36:05.959Z",
+        "createdAt": "2026-12-13T03:36:05.959Z",
+        "url": "/portfolio-media/3-uga-logo.png",
+        "thumbnailURL": null,
+        "filename": "uga-logo.png",
+        "mimeType": "image/png",
+        "filesize": 11334,
+        "width": 447,
+        "height": 447,
+        "focalX": 50,
+        "focalY": 50
+      },
+      "role": "B.S. Electrical and Computer Engineering",
+      "period": "Aug 2026 - Present",
+      "description": "UGA Small Satellite Research Laboratory (LEARNSat Embedded Software Team) \nIndian Cultural Exchange (Fresh-Rep)",
+      "order": 0
+    },
+    {
+      "id": 7,
+      "kind": "work",
+      "organization": "UGA Small Satellite Research Lab",
+      "organizationLogo": {
+        "id": 6,
+        "alt": "UGA Small Satellite Research Lab",
+        "updatedAt": "2026-12-13T03:43:40.532Z",
+        "createdAt": "2026-12-13T03:43:40.532Z",
+        "url": "/portfolio-media/6-uga-ssrl-logo.png",
+        "thumbnailURL": null,
+        "filename": "uga-ssrl-logo.png",
+        "mimeType": "image/png",
+        "filesize": 4481,
+        "width": 447,
+        "height": 447,
+        "focalX": 50,
+        "focalY": 50
+      },
+      "role": "Embedded Flight Software Engineer",
+      "period": "Sept 2026 - Present",
+      "description": "Developing device drivers and machine learning pipelines on a Jetson Nano for SSRL’s LEARNSat-1 mission.",
+      "order": 0
+    },
+    {
+      "id": 2,
+      "kind": "work",
+      "organization": "Stanford University",
+      "organizationLogo": {
+        "id": 4,
+        "alt": "Stanford University",
+        "updatedAt": "2026-12-13T03:42:41.906Z",
+        "createdAt": "2026-12-13T03:42:41.906Z",
+        "url": "/portfolio-media/4-stanford-logo.avif",
+        "thumbnailURL": null,
+        "filename": "stanford-logo.avif",
+        "mimeType": "image/avif",
+        "filesize": 13238,
+        "width": 400,
+        "height": 400,
+        "focalX": 50,
+        "focalY": 50
+      },
+      "role": "Research Intern",
+      "period": "Jan 2026 - Present",
+      "description": "Conducting mechanistic interpretability research on clinical LLMs to improve evidence adherence in RAG systems.\nBuilt RAG pipeline and implemented activation patching, attention attribution, and layer-wise analysis.\nAccepted for publication at COLM 2026 DAIH, COLM 2026 LM4Sci, and EMNLP 2026 GroundLM workshops.",
+      "order": 1
+    },
+    {
+      "id": 4,
+      "kind": "education",
+      "organization": "Fulton Science Academy",
+      "organizationLogo": {
+        "id": 1,
+        "alt": "Fulton Science Academy",
+        "updatedAt": "2026-12-13T03:24:54.257Z",
+        "createdAt": "2026-12-13T03:24:54.255Z",
+        "url": "/portfolio-media/1-fsa-logo.png",
+        "thumbnailURL": null,
+        "filename": "fsa-logo.png",
+        "mimeType": "image/png",
+        "filesize": 163570,
+        "width": 400,
+        "height": 400,
+        "focalX": 50,
+        "focalY": 50
+      },
+      "role": "High School Diploma",
+      "period": "Aug 2013 - May 2026",
+      "description": "FSA Aeronautics & Space Initiative (Power & Flight Software, Build Satellites) \nRocketry Team (Founded & Team Captain, 2X ARC National Finalist) \nAP Physics 1 & Honors Physics TA \nMustang News Team\nModel United Nations",
+      "order": 1
+    },
+    {
+      "id": 3,
+      "kind": "work",
+      "organization": "Brown University",
+      "organizationLogo": {
+        "id": 9,
+        "alt": "Brown University",
+        "updatedAt": "2026-12-13T22:35:58.809Z",
+        "createdAt": "2026-12-13T22:12:57.615Z",
+        "url": "/portfolio-media/9-brown-logo.png",
+        "thumbnailURL": null,
+        "filename": "brown-logo.png",
+        "mimeType": "image/png",
+        "filesize": 207172,
+        "width": 2749,
+        "height": 2160,
+        "focalX": 50,
+        "focalY": 50
+      },
+      "role": "Research Intern",
+      "period": "May 2025 - Sept 2025",
+      "description": "Built LSTM models in PyTorch to forecast supermassive black hole evolution using IllustrisTNG simulation data.\nDeveloped pre-processing and validation pipelines; analyzed feature importance for accretion/growth predictors.\nBuilt data processing pipelines with NumPy and pandas; created Matplotlib visualizations of simulation results.",
+      "order": 2
+    },
+    {
+      "id": 6,
+      "kind": "work",
+      "organization": "FSA Aeronautics & Space Initiative",
+      "organizationLogo": {
+        "id": 7,
+        "alt": "FSA Aeronautics & Space Initiative",
+        "updatedAt": "2026-12-13T22:36:28.870Z",
+        "createdAt": "2026-12-13T21:25:14.560Z",
+        "url": "/portfolio-media/7-fasi-logo.png",
+        "thumbnailURL": null,
+        "filename": "fasi-logo.png",
+        "mimeType": "image/png",
+        "filesize": 162005,
+        "width": 2000,
+        "height": 2000,
+        "focalX": 50,
+        "focalY": 50
+      },
+      "role": "Flight Software & Power Subsystem Lead",
+      "period": "Aug 2023 - Present",
+      "description": "Power and flight software lead for KorucuSat-2, a CubeSat researching silicon-anode batteries in Low Earth Orbit.\nDevelop MicroPython flight software using the open-source PyCubed framework, flash firmware to embedded\nmicrocontrollers, and manage source control through Git and GitHub; two abstracts accepted to SmallSat 2026.\nCoordinate integration for KorucuSat-2’s planned launch aboard Interstellar Technologies’ ”Zero” vehicle in 2027.\nCollaborate with UGA SSRL and USNA while coordinating technical reviews with NASA JPL, MIT, and Caltech.\nLicensed the satellite in the United States, coordinating approval across regulatory bodies (FCC, FAA, and ITU).",
+      "order": 3
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Personal Portfolio Website",
+      "slug": "personal-portfolio",
+      "summary": "A Next.js portfolio with a Payload CMS for project write-ups, experience, and media, running on my Proxmox homelab.",
+      "cover": {
+        "id": 10,
+        "alt": "Personal Portfolio Website",
+        "updatedAt": "2026-12-14T03:37:56.523Z",
+        "createdAt": "2026-12-14T03:32:17.511Z",
+        "url": "/portfolio-media/10-personal-website-image.png",
+        "thumbnailURL": null,
+        "filename": "personal-website-image.png",
+        "mimeType": "image/png",
+        "filesize": 1396094,
+        "width": 3612,
+        "height": 2394,
+        "focalX": 50,
+        "focalY": 50
+      },
+      "technologies": [
+        {
+          "id": "6b1f1fea4b0c8ce63752727d",
+          "name": "Next.js"
+        },
+        {
+          "id": "6b1f1fea4b0c8ce63752727e",
+          "name": "TypeScript"
+        },
+        {
+          "id": "6b1f1fea4b0c8ce63752727f",
+          "name": "Tailwind CSS"
+        },
+        {
+          "id": "6b1f1fea4b0c8ce637527281",
+          "name": "PostgreSQL"
+        },
+        {
+          "id": "6b1f1fea4b0c8ce637527282",
+          "name": "Docker Compose"
+        },
+        {
+          "id": "6b1f1fea4b0c8ce637527283",
+          "name": "Proxmox"
+        },
+        {
+          "id": "6b1f1fea4b0c8ce637527284",
+          "name": "Tailscale"
+        },
+        {
+          "id": "6b1f1fea4b0c8ce637527280",
+          "name": "Payload CMS"
+        }
+      ],
+      "featured": true,
+      "body": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "I built this portfolio to give my engineering projects more room than a résumé can. The homepage offers a quick look at my experience and featured work, and each project opens into a longer write-up with space for technical decisions and results.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            },
+            {
+              "tag": "h2",
+              "type": "heading",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Designing the site",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "I adapted the experience tabs and card layout from Ted Ang’s open-source portfolio, then used my own typography, colors, and profile header. Each card gives visitors a quick sense of the project before they decide to read the full write-up.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            },
+            {
+              "tag": "h2",
+              "type": "heading",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Making it editable",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Next.js renders the site, and Payload CMS manages the profile, experience, projects, and media. PostgreSQL stores the content. I can draft a project, upload a cover, and publish it from the admin dashboard without rebuilding the homelab deployment.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            },
+            {
+              "tag": "h2",
+              "type": "heading",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "Running it on my homelab",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "The app and database run in Docker Compose on a Debian VM in Proxmox. I use Tailscale to access the private deployment. The database and media are stored in persistent volumes, so rebuilding the app preserves the content.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr"
+            }
+          ],
+          "direction": "ltr"
+        }
+      },
+      "order": 0
+    }
+  ]
+}

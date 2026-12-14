@@ -1,0 +1,125 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import type { PortfolioProfile } from "@/lib/portfolio";
+import { MapPin, Clock, Github, Linkedin, Mail, Download } from "lucide-react";
+
+export default function ProfileHeader({
+  profile,
+}: {
+  profile: PortfolioProfile;
+}) {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      setTime(
+        new Intl.DateTimeFormat("en-US", {
+          timeZone: profile.timezone,
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        }).format(new Date()),
+      );
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, [profile.timezone]);
+
+  return (
+    <header className="flex w-full min-w-0 flex-col-reverse items-start justify-between gap-y-4 gap-x-8 antialiased sm:flex-row sm:items-center">
+      {/* Introduction */}
+      <div className="flex min-w-0 flex-1 flex-col items-start text-left">
+        {/* Location and time */}
+        <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[clamp(0.8125rem,1.8vw,0.875rem)] leading-normal tracking-[-0.02em] text-muted-foreground">
+          <span className="flex items-center gap-[0.375em] whitespace-nowrap">
+            <MapPin strokeWidth={1.75} className="size-[0.9375em] shrink-0" />
+            {profile.location}
+          </span>
+
+          <span className="flex items-center gap-[0.375em] whitespace-nowrap">
+            <Clock strokeWidth={1.75} className="size-[0.9375em] shrink-0" />
+            {time || "--:--"}
+          </span>
+        </div>
+
+        {/* Heading */}
+        <h1 className="text-[clamp(1.75rem,4vw,2.5rem)] font-semibold leading-[1.2] tracking-[-0.04em] text-foreground">
+          {profile.greeting}
+        </h1>
+
+        {/* Professional description */}
+        <p className="mt-2 text-[clamp(0.875rem,2vw,1rem)] font-normal leading-normal tracking-[-0.02em] text-muted-foreground">
+          {profile.description}
+        </p>
+
+        {/* Social links */}
+        <div className="mt-2 flex max-w-full flex-nowrap items-center gap-x-2 overflow-x-auto text-[clamp(0.75rem,2.3vw,0.9375rem)] sm:gap-x-3 leading-normal tracking-[-0.025em] text-muted-foreground">
+          {/* Resume */}
+          {profile.resume && (
+            <a
+              href={profile.resume}
+              download="Varun_Sayana_Resume.pdf"
+              className="site-link inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
+            >
+              <Download strokeWidth={1.75} className="size-[1.1em] shrink-0" />
+              Résumé
+            </a>
+          )}
+
+          {/* LinkedIn */}
+          {profile.linkedin && (
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-link inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
+            >
+              <Linkedin strokeWidth={1.75} className="size-[1.1em] shrink-0" />
+              LinkedIn
+            </a>
+          )}
+
+          {/* GitHub */}
+          {profile.github && (
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-link inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
+            >
+              <Github strokeWidth={1.75} className="size-[1.1em] shrink-0" />
+              GitHub
+            </a>
+          )}
+
+          {/* Email */}
+          {profile.email && (
+            <a
+              href={profile.email}
+              className="site-link inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
+            >
+              <Mail strokeWidth={1.75} className="size-[1.1em] shrink-0" />
+              Email
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* Profile picture */}
+      <div className="relative aspect-square w-20 sm:w-32 shrink-0 overflow-hidden rounded-full">
+        <Image
+          src={profile.photo.src}
+          alt={profile.photo.alt}
+          fill
+          sizes="(min-width: 640px) 128px, 80px"
+          preload
+          className="object-cover object-center"
+        />
+      </div>
+    </header>
+  );
+}
