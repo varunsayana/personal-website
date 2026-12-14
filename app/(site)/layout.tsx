@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/footer";
+import SiteNav from "@/components/site-nav";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const inter = Inter({
@@ -27,6 +28,7 @@ export default function RootLayout({
 
           <div className="flex min-h-screen flex-col bg-background text-foreground">
 
+            <SiteNav />
             {children}
             <Footer />
 

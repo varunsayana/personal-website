@@ -35,9 +35,10 @@ const experience: CollectionConfig = {
   fields: [
     { name: "kind", type: "select", required: true, options: ["work", "education"] },
     { name: "organization", type: "text", required: true },
+    { name: "organizationLogo", label: "Organization logo", type: "upload", relationTo: "media", filterOptions: { mimeType: { contains: "image/" } } },
     { name: "role", type: "text", required: true },
     { name: "period", type: "text", required: true },
-    { name: "description", type: "textarea" },
+    { name: "description", type: "textarea", admin: { description: "Enter one bullet per line." } },
     { name: "order", type: "number", required: true, defaultValue: 0 },
   ],
 };

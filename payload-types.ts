@@ -178,6 +178,7 @@ export interface Experience {
   id: number;
   kind: 'work' | 'education';
   organization: string;
+  organizationLogo?: (number | null) | Media;
   role: string;
   period: string;
   description?: string | null;
@@ -353,6 +354,7 @@ export interface MediaSelect<T extends boolean = true> {
 export interface ExperienceSelect<T extends boolean = true> {
   kind?: T;
   organization?: T;
+  organizationLogo?: T;
   role?: T;
   period?: T;
   description?: T;

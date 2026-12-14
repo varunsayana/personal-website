@@ -11,9 +11,16 @@ import {
   REST_PUT,
 } from '@payloadcms/next/routes'
 
-export const GET = REST_GET(config)
-export const POST = REST_POST(config)
-export const DELETE = REST_DELETE(config)
-export const PATCH = REST_PATCH(config)
-export const PUT = REST_PUT(config)
-export const OPTIONS = REST_OPTIONS(config)
+function withDatabase(handler: ReturnType<typeof REST_GET>) {
+  return (...args: Parameters<typeof handler>) => {
+    if (!process.env.DATABASE_URL) return new Response(null, { status: 404 })
+    return handler(...args)
+  }
+}
+
+export const GET = withDatabase(REST_GET(config))
+export const POST = withDatabase(REST_POST(config))
+export const DELETE = withDatabase(REST_DELETE(config))
+export const PATCH = withDatabase(REST_PATCH(config))
+export const PUT = withDatabase(REST_PUT(config))
+export const OPTIONS = withDatabase(REST_OPTIONS(config))

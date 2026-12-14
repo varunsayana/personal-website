@@ -12,7 +12,7 @@ export default async function Home() {
   return (
     <main
       id="home"
-      className="mx-auto w-full max-w-[42rem] space-y-8 px-5 pb-16 sm:px-6"
+      className="mx-auto flex w-full max-w-[42rem] flex-col gap-8 px-5 pt-6 pb-10 sm:gap-10 sm:px-6 sm:pt-9 sm:pb-12"
     >
       <ProfileHeader profile={profile} />
       <Experience entries={experience} />

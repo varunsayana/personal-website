@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,9 +29,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <main className="mx-auto w-full max-w-[42rem] px-5 py-12 sm:px-6">
       <Link
         href="/projects"
-        className="text-sm text-muted-foreground hover:text-foreground"
+        className="site-link inline-flex items-center gap-1.5 text-sm"
       >
-        ← All projects
+        <ArrowLeft aria-hidden="true" className="size-4" />
+        All projects
       </Link>
       <article className="mt-6">
         {cover && (
