@@ -20,7 +20,7 @@ function ProjectCard({ project }: { project: ProjectSummary }) {
   const tags = technologies?.map((tag) => tag.name);
 
   return (
-    <Card className="relative flex flex-col">
+    <Card className="project-card relative flex flex-col hover:shadow-md focus-within:shadow-md">
       <CardHeader className={image ? "pb-0" : undefined}>
         {image && (
           <ImageWithSkeleton

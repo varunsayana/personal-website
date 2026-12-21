@@ -5,6 +5,30 @@ import Image from "next/image";
 import type { PortfolioProfile } from "@/lib/portfolio";
 import { MapPin, Clock, Github, Linkedin, Mail, Download } from "lucide-react";
 
+const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
+
+function RevealText({ text }: { text: string }) {
+  const characters = Array.from(segmenter.segment(text));
+  const step = Math.min(28, 900 / Math.max(characters.length, 1));
+
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {characters.map(({ segment, index }, position) => (
+          <span
+            key={index}
+            className="header-letter"
+            style={{ animationDelay: `calc(var(--header-delay, 0ms) + ${position * step}ms)` }}
+          >
+            {segment}
+          </span>
+        ))}
+      </span>
+    </>
+  );
+}
+
 export default function ProfileHeader({
   profile,
 }: {
@@ -35,25 +59,25 @@ export default function ProfileHeader({
       <div className="flex min-w-0 flex-1 flex-col items-start text-left">
         {/* Location and time */}
         <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[clamp(0.8125rem,1.8vw,0.875rem)] leading-normal tracking-[-0.02em] text-muted-foreground">
-          <span className="flex items-center gap-[0.375em] whitespace-nowrap">
+          <span className="header-item flex items-center gap-[0.375em] whitespace-nowrap">
             <MapPin strokeWidth={1.75} className="size-[0.9375em] shrink-0" />
-            {profile.location}
+            <RevealText text={profile.location} />
           </span>
 
-          <span className="flex items-center gap-[0.375em] whitespace-nowrap">
+          <span className="header-item [--header-delay:100ms] flex items-center gap-[0.375em] whitespace-nowrap">
             <Clock strokeWidth={1.75} className="size-[0.9375em] shrink-0" />
             {time || "--:--"}
           </span>
         </div>
 
         {/* Heading */}
-        <h1 className="text-[clamp(1.75rem,4vw,2.5rem)] font-semibold leading-[1.2] tracking-[-0.04em] text-foreground">
-          {profile.greeting}
+        <h1 className="[--header-delay:130ms] text-[clamp(1.75rem,4vw,2.5rem)] font-semibold leading-[1.2] tracking-[-0.04em] text-foreground">
+          <RevealText text={profile.greeting} />
         </h1>
 
         {/* Professional description */}
-        <p className="mt-2 text-[clamp(0.875rem,2vw,1rem)] font-normal leading-normal tracking-[-0.02em] text-muted-foreground">
-          {profile.description}
+        <p className="mt-2 [--header-delay:330ms] text-[clamp(0.875rem,2vw,1rem)] font-normal leading-normal tracking-[-0.02em] text-muted-foreground">
+          <RevealText text={profile.description} />
         </p>
 
         {/* Social links */}
@@ -63,10 +87,10 @@ export default function ProfileHeader({
             <a
               href={profile.resume}
               download="Varun_Sayana_Resume.pdf"
-              className="site-link inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
+              className="site-link header-item [--header-delay:490ms] inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
             >
               <Download strokeWidth={1.75} className="size-[1.1em] shrink-0" />
-              Résumé
+              <RevealText text="Résumé" />
             </a>
           )}
 
@@ -76,10 +100,10 @@ export default function ProfileHeader({
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="site-link inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
+              className="site-link header-item [--header-delay:590ms] inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
             >
               <Linkedin strokeWidth={1.75} className="size-[1.1em] shrink-0" />
-              LinkedIn
+              <RevealText text="LinkedIn" />
             </a>
           )}
 
@@ -89,10 +113,10 @@ export default function ProfileHeader({
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="site-link inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
+              className="site-link header-item [--header-delay:690ms] inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
             >
               <Github strokeWidth={1.75} className="size-[1.1em] shrink-0" />
-              GitHub
+              <RevealText text="GitHub" />
             </a>
           )}
 
@@ -100,10 +124,10 @@ export default function ProfileHeader({
           {profile.email && (
             <a
               href={profile.email}
-              className="site-link inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
+              className="site-link header-item [--header-delay:790ms] inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
             >
               <Mail strokeWidth={1.75} className="size-[1.1em] shrink-0" />
-              Email
+              <RevealText text="Email" />
             </a>
           )}
         </div>

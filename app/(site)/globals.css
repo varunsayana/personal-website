@@ -83,3 +83,46 @@ h3 {
   letter-spacing: -0.045em;
   line-height: 1.15;
 }
+
+@keyframes text-reveal {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-reveal {
+    animation: text-reveal 650ms ease-out both;
+  }
+
+  .project-card {
+    transition: translate 160ms ease-out, box-shadow 160ms ease-out;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover {
+    translate: 0 -2px;
+  }
+}
+
+@keyframes header-letter {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-letter {
+    animation: header-letter 220ms ease-out both;
+  }
+
+  .header-item {
+    animation: text-reveal 400ms ease-out both;
+    animation-delay: var(--header-delay, 0ms);
+  }
+
+  .header-item:focus-visible,
+  .header-item:focus-visible .header-letter {
+    animation: none;
+  }
+}
