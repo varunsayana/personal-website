@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import ProjectResources from "@/components/project-resources";
 import { Badge } from "@/components/ui/Badge";
 import { getProject, mediaFile } from "@/lib/portfolio";
 
@@ -45,10 +46,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             className="mb-8 h-auto w-full rounded-lg"
           />
         )}
-        <h1 className="text-reveal text-3xl sm:text-4xl">{project.title}</h1>
+        <h1 className="text-3xl sm:text-4xl">{project.title}</h1>
         <p className="mt-4 leading-relaxed text-muted-foreground">
           {project.summary}
         </p>
+        <ProjectResources resources={project.resources} />
         {!!project.technologies?.length && (
           <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-1.5">
             {project.technologies.map((tag) => (

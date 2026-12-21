@@ -5,29 +5,7 @@ import Image from "next/image";
 import type { PortfolioProfile } from "@/lib/portfolio";
 import { MapPin, Clock, Github, Linkedin, Mail, Download } from "lucide-react";
 
-const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
-
-function RevealText({ text }: { text: string }) {
-  const characters = Array.from(segmenter.segment(text));
-  const step = Math.min(28, 900 / Math.max(characters.length, 1));
-
-  return (
-    <>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">
-        {characters.map(({ segment, index }, position) => (
-          <span
-            key={index}
-            className="header-letter"
-            style={{ animationDelay: `calc(var(--header-delay, 0ms) + ${position * step}ms)` }}
-          >
-            {segment}
-          </span>
-        ))}
-      </span>
-    </>
-  );
-}
+import RevealText from "@/components/ui/reveal-text";
 
 export default function ProfileHeader({
   profile,
@@ -86,7 +64,8 @@ export default function ProfileHeader({
           {profile.resume && (
             <a
               href={profile.resume}
-              download="Varun_Sayana_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="site-link header-item [--header-delay:490ms] inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap"
             >
               <Download strokeWidth={1.75} className="size-[1.1em] shrink-0" />

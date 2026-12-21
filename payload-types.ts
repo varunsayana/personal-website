@@ -181,7 +181,20 @@ export interface Experience {
   organizationLogo?: (number | null) | Media;
   role: string;
   period: string;
+  /**
+   * Enter one bullet per line.
+   */
   description?: string | null;
+  /**
+   * Add links to papers, project sites, or other work.
+   */
+  links?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
   order: number;
   updatedAt: string;
   createdAt: string;
@@ -200,6 +213,19 @@ export interface Project {
   technologies?:
     | {
         name: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Add links or uploads. ZIP archives work for native CAD and schematic formats.
+   */
+  resources?:
+    | {
+        label: string;
+        kind: 'code' | 'cad' | 'diagram' | 'pdf' | 'presentation' | 'image' | 'link';
+        source: 'url' | 'file';
+        url?: string | null;
+        file?: (number | null) | Media;
         id?: string | null;
       }[]
     | null;
@@ -358,6 +384,13 @@ export interface ExperienceSelect<T extends boolean = true> {
   role?: T;
   period?: T;
   description?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -376,6 +409,16 @@ export interface ProjectsSelect<T extends boolean = true> {
     | T
     | {
         name?: T;
+        id?: T;
+      };
+  resources?:
+    | T
+    | {
+        label?: T;
+        kind?: T;
+        source?: T;
+        url?: T;
+        file?: T;
         id?: T;
       };
   body?: T;

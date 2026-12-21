@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { mediaFile } from "@/lib/portfolio";
 import { Card, CardContent } from "@/components/ui/Card";
@@ -43,6 +44,18 @@ function Timeline({ entries }: { entries: ExperienceEntry[] }) {
                       <ul className="ml-4 mt-2.5 list-outside list-disc space-y-1">
                         {bullets.map((bullet, index) => (
                           <li key={index} className="text-sm leading-relaxed">{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {!!entry.links?.length && (
+                      <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${entry.organization} links`}>
+                        {entry.links.map(({ id, label, url }) => (
+                          <li key={id ?? url} className="min-w-0 max-w-full">
+                            <a href={url} target="_blank" rel="noopener noreferrer" className="site-link inline-flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1.5 text-xs hover:bg-muted">
+                              <span className="break-words">{label}</span>
+                              <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
+                            </a>
+                          </li>
                         ))}
                       </ul>
                     )}

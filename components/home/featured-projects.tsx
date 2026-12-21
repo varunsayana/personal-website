@@ -1,3 +1,4 @@
+import RevealText from "@/components/ui/reveal-text";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ImageWithSkeleton from "@/components/ImageWithSkeleton";
 import Link from "next/link";
@@ -113,7 +114,7 @@ export default function FeaturedProjects({
           id="projects-heading"
           className="text-[clamp(1.375rem,3vw,1.75rem)] font-semibold leading-[1.2] tracking-[-0.04em] text-foreground"
         >
-          Featured Projects
+          <RevealText text="Featured Projects" onScroll />
         </h2>
         <Link
           href="/projects"
