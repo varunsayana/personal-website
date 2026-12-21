@@ -1,33 +1,39 @@
-# Personal portfolio
+# Varun Sayana · Personal Portfolio
 
-The Next.js app serves the portfolio and the Payload editor at `/admin`. PostgreSQL stores the content. Uploaded photos and documents use a separate media volume.
+A personal portfolio for my engineering experience, education, and projects. The project write-ups bring the design decisions, implementation details, and supporting files together in one place.
 
-## Run with Docker Compose
+[Live site](https://varunsayana.com) · [Projects](https://varunsayana.com/projects) · [Contact](https://varunsayana.com/contact)
 
-Create a local environment file and restrict its permissions:
+![Preview of Varun Sayana’s portfolio homepage](public/portfolio-media/10-personal-website-image.png)
+
+## Features
+
+- Browse project write-ups with resource links for source code, CAD files, schematics, and reports.
+- Explore experience and education with links to related work.
+- Manage project write-ups, experience entries, and media in Payload CMS.
+- Use the site on mobile or desktop in light or dark mode.
+
+## Tech stack
+
+Next.js, TypeScript, Tailwind CSS, shadcn/ui, and Payload CMS.
+
+## Run locally
+
+To run the site and CMS together, install Docker with Compose, then create a local environment file.
 
 ```sh
 umask 077
 cp .env.example .env
 ```
 
-Generate two values with `openssl rand -hex 32`. Put one in `POSTGRES_PASSWORD` and the other in `PAYLOAD_SECRET`, then start the app:
+Run `openssl rand -hex 32` twice. Set `POSTGRES_PASSWORD` and `PAYLOAD_SECRET` in `.env` to the two different values, then start the app.
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-Visit [the site](http://localhost:3000) and [the CMS](http://localhost:3000/admin). On the first deployment, create the owner account through the private connection before assigning a public domain. For access over Tailscale, set `WEB_BIND_ADDRESS` to the VM's Tailscale IPv4 address and open that address on `WEB_PORT`.
+Open the [site](http://localhost:3000) or create your local editor account at [Payload Admin](http://localhost:3000/admin).
 
-## Deploy with Coolify
+## License
 
-1. Create a Git-based application using the portfolio repository and your release branch. Select the **Docker Compose** build pack, base directory `/`, and Compose location `/compose.yaml`.
-2. Set the two secrets above in the resource's runtime environment. For the first deployment, configure the Tailscale bind address for private access. Choose a free `WEB_PORT` for each Compose deployment on this host.
-3. Select **Deploy**. The web container applies the committed Payload migrations after PostgreSQL is healthy and starts Next.js when they succeed. Open the site and finish the owner account setup at `/admin`.
-4. For public access, assign the site domain to the `web` service's internal port `3000` and route the domain to the Coolify proxy. GitHub App or webhook integration can trigger deployments on pushes to the selected branch. See the [Coolify Compose deployment guide](https://coolify.io/docs/applications/builds/docker-compose).
-
-Use the same Coolify resource for redeployments to retain its named volumes. Back up both PostgreSQL and uploaded media before schema changes. Locally, use `docker compose logs web` to inspect migrations or startup failures.
-
-## Redeploy to app-host
-
-From this checkout, run `./scripts/deploy-app-host.sh` while connected to Tailscale. It copies the current source, including uncommitted files, and rebuilds the VM's Compose deployment using its existing environment and volumes. The app is available on port 3000 and the CMS at `/admin`.
+[MIT](LICENSE). Some components were adapted from [Ted’s portfolio](https://github.com/tedawf/tedawf.com).
