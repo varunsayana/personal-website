@@ -92,10 +92,6 @@ h3 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .text-reveal {
-    animation: text-reveal 650ms ease-out both;
-  }
-
   .project-card {
     transition: translate 160ms ease-out, box-shadow 160ms ease-out;
   }
@@ -112,7 +108,11 @@ h3 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .header-letter {
+  [data-reveal="waiting"] > .header-letter {
+    opacity: 0;
+  }
+
+  [data-reveal="visible"] > .header-letter {
     animation: header-letter 220ms ease-out both;
   }
 

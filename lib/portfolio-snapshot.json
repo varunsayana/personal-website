@@ -48,7 +48,8 @@
       "role": "B.S. Electrical and Computer Engineering",
       "period": "Aug 2026 - Present",
       "description": "UGA Small Satellite Research Laboratory (LEARNSat Embedded Software Team) \nIndian Cultural Exchange (Fresh-Rep)",
-      "order": 0
+      "order": 0,
+      "links": []
     },
     {
       "id": 7,
@@ -72,7 +73,8 @@
       "role": "Embedded Flight Software Engineer",
       "period": "Sept 2026 - Present",
       "description": "Developing device drivers and machine learning pipelines on a Jetson Nano for SSRL’s LEARNSat-1 mission.",
-      "order": 0
+      "order": 0,
+      "links": []
     },
     {
       "id": 2,
@@ -96,7 +98,19 @@
       "role": "Research Intern",
       "period": "Jan 2026 - Present",
       "description": "Conducting mechanistic interpretability research on clinical LLMs to improve evidence adherence in RAG systems.\nBuilt RAG pipeline and implemented activation patching, attention attribution, and layer-wise analysis.\nAccepted for publication at COLM 2026 DAIH, COLM 2026 LM4Sci, and EMNLP 2026 GroundLM workshops.",
-      "order": 1
+      "order": 1,
+      "links": [
+        {
+          "id": "6b297b5fd7703c2e5f3798ef",
+          "label": "EMNLP'26 GroundLM Findings",
+          "url": "https://openreview.net/forum?id=kW3UQMwAQT&referrer=%5Bthe%20profile%20of%20Varun%20Sayana%5D(%2Fprofile%3Fid%3D~Varun_Sayana1)"
+        },
+        {
+          "id": "6b297b91d7703c2e5f3798f0",
+          "label": "COLM'26 LM4Sci",
+          "url": "https://openreview.net/forum?id=tFusF9TPdJ&referrer=%5Bthe%20profile%20of%20Varun%20Sayana%5D(%2Fprofile%3Fid%3D~Varun_Sayana1)"
+        }
+      ]
     },
     {
       "id": 4,
@@ -120,7 +134,8 @@
       "role": "High School Diploma",
       "period": "Aug 2013 - May 2026",
       "description": "FSA Aeronautics & Space Initiative (Power & Flight Software, Build Satellites) \nRocketry Team (Founded & Team Captain, 2X ARC National Finalist) \nAP Physics 1 & Honors Physics TA \nMustang News Team\nModel United Nations",
-      "order": 1
+      "order": 1,
+      "links": []
     },
     {
       "id": 3,
@@ -144,7 +159,8 @@
       "role": "Research Intern",
       "period": "May 2025 - Sept 2025",
       "description": "Built LSTM models in PyTorch to forecast supermassive black hole evolution using IllustrisTNG simulation data.\nDeveloped pre-processing and validation pipelines; analyzed feature importance for accretion/growth predictors.\nBuilt data processing pipelines with NumPy and pandas; created Matplotlib visualizations of simulation results.",
-      "order": 2
+      "order": 2,
+      "links": []
     },
     {
       "id": 6,
@@ -168,7 +184,14 @@
       "role": "Flight Software & Power Subsystem Lead",
       "period": "Aug 2023 - Present",
       "description": "Power and flight software lead for KorucuSat-2, a CubeSat researching silicon-anode batteries in Low Earth Orbit.\nDevelop MicroPython flight software using the open-source PyCubed framework, flash firmware to embedded\nmicrocontrollers, and manage source control through Git and GitHub; two abstracts accepted to SmallSat 2026.\nCoordinate integration for KorucuSat-2’s planned launch aboard Interstellar Technologies’ ”Zero” vehicle in 2027.\nCollaborate with UGA SSRL and USNA while coordinating technical reviews with NASA JPL, MIT, and Caltech.\nLicensed the satellite in the United States, coordinating approval across regulatory bodies (FCC, FAA, and ITU).",
-      "order": 3
+      "order": 3,
+      "links": [
+        {
+          "id": "6b297f5ed7703c2e5f3798f1",
+          "label": "IST Press Release",
+          "url": "https://www.istellartech.com/en_news/10952"
+        }
+      ]
     }
   ],
   "projects": [
@@ -367,7 +390,17 @@
           "direction": "ltr"
         }
       },
-      "order": 0
+      "order": 0,
+      "resources": [
+        {
+          "id": "6b2983952236f4d7a8a1d1fd",
+          "label": "Code",
+          "kind": "code",
+          "source": "url",
+          "url": "https://github.com/varunsayana/personal-website",
+          "file": null
+        }
+      ]
     }
   ]
 }

@@ -21,7 +21,13 @@ const media: CollectionConfig = {
   access: { read: () => true },
   upload: {
     staticDir: process.env.MEDIA_DIR || path.join(root, "media"),
-    mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "application/pdf"],
+    mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "application/pdf",
+      "application/zip", "application/x-zip-compressed", "model/stl", "model/step",
+      "application/vnd.ms-pki.stl",
+      "application/vnd.ms-powerpoint",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    ],
   },
   fields: [{ name: "alt", label: "Alternative text", type: "text" }],
 };
@@ -39,6 +45,16 @@ const experience: CollectionConfig = {
     { name: "role", type: "text", required: true },
     { name: "period", type: "text", required: true },
     { name: "description", type: "textarea", admin: { description: "Enter one bullet per line." } },
+    {
+      name: "links",
+      label: "Link cards",
+      type: "array",
+      admin: { description: "Add links to papers, project sites, or other work." },
+      fields: [
+        { name: "label", type: "text", required: true },
+        { name: "url", type: "text", required: true, validate: webUrl },
+      ],
+    },
     { name: "order", type: "number", required: true, defaultValue: 0 },
   ],
 };
@@ -59,6 +75,39 @@ const projects: CollectionConfig = {
     { name: "summary", type: "textarea", required: true },
     { name: "cover", type: "upload", relationTo: "media", filterOptions: { mimeType: { like: "image/" } } },
     { name: "technologies", type: "array", fields: [{ name: "name", type: "text", required: true }] },
+    {
+      name: "resources",
+      type: "array",
+      admin: { description: "Add links or uploads. ZIP archives work for native CAD and schematic formats." },
+      fields: [
+        { name: "label", type: "text", required: true },
+        {
+          name: "kind", type: "select", required: true, defaultValue: "link",
+          options: [
+            { label: "GitHub / source code", value: "code" },
+            { label: "CAD / 3D model", value: "cad" },
+            { label: "Schematic / layout / hardware diagram", value: "diagram" },
+            { label: "PDF report", value: "pdf" },
+            { label: "Presentation", value: "presentation" },
+            { label: "Image", value: "image" },
+            { label: "Other", value: "link" },
+          ],
+        },
+        { name: "source", type: "select", required: true, defaultValue: "url", options: [
+          { label: "External link", value: "url" },
+          { label: "Uploaded file", value: "file" },
+        ] },
+        {
+          name: "url", type: "text", required: true,
+          validate: (value: string | null | undefined) => value?.trim() ? webUrl(value) : "Enter a URL.",
+          admin: { condition: (_data, siblingData) => siblingData.source === "url" },
+        },
+        {
+          name: "file", type: "upload", relationTo: "media", required: true,
+          admin: { condition: (_data, siblingData) => siblingData.source === "file" },
+        },
+      ],
+    },
     { name: "body", type: "richText" },
     { name: "featured", type: "checkbox", defaultValue: false },
     { name: "order", type: "number", required: true, defaultValue: 0 },

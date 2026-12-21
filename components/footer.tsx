@@ -21,6 +21,8 @@ export default async function Footer() {
                   <a
                     key={label}
                     href={href}
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel="noopener noreferrer"
                     aria-label={label}
                     className="site-link"
                   >
