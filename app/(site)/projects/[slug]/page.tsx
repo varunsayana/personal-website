@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             className="mb-8 h-auto w-full rounded-lg"
           />
         )}
-        <h1 className="text-3xl sm:text-4xl">{project.title}</h1>
+        <h1 className="text-reveal text-3xl sm:text-4xl">{project.title}</h1>
         <p className="mt-4 leading-relaxed text-muted-foreground">
           {project.summary}
         </p>
